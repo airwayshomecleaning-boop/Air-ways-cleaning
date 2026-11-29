@@ -22,3 +22,12 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Service pages
+
+- `/services` — overview
+- `/services/air-duct-cleaning`
+- `/services/dryer-vent-cleaning`
+- `/services/chimney-cleaning`
+
+Deployed on Vercel with SPA rewrites via `vercel.json`.
