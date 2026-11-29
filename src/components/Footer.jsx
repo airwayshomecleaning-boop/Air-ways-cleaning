@@ -59,9 +59,21 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 text-base font-bold">Services</h3>
           <ul className="space-y-2.5 text-sm text-white/70">
-            <li>Air Duct Cleaning</li>
-            <li>Dryer Vent Cleaning</li>
-            <li>Chimney Sweep</li>
+            <li>
+              <Link to="/services/air-duct-cleaning" className="transition hover:text-brand">
+                Air Duct Cleaning
+              </Link>
+            </li>
+            <li>
+              <Link to="/services/dryer-vent-cleaning" className="transition hover:text-brand">
+                Dryer Vent Cleaning
+              </Link>
+            </li>
+            <li>
+              <Link to="/services/chimney-cleaning" className="transition hover:text-brand">
+                Chimney Cleaning
+              </Link>
+            </li>
           </ul>
         </div>
 
