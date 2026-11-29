@@ -50,7 +50,7 @@ export const SERVICES = [
     id: 'chimney',
     slug: 'chimney-cleaning',
     title: 'Chimney Cleaning',
-    shortTitle: 'Chimney',
+    shortTitle: 'Chimney Sweep',
     badge: 'CERTIFIED',
     badgeColor: 'bg-violet-600',
     icon: 'star',
