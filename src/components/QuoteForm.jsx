@@ -7,6 +7,10 @@ const initial = {
   name: '',
   phone: '',
   email: '',
+  address: '',
+  city: '',
+  comments: '',
+  smsOffers: false,
 }
 
 export default function QuoteForm({ compact = false }) {
@@ -28,6 +32,7 @@ export default function QuoteForm({ compact = false }) {
     if (!form.email.trim()) next.email = 'Email is required'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       next.email = 'Enter a valid email'
+    if (!form.city.trim()) next.city = 'City is required'
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -169,6 +174,51 @@ export default function QuoteForm({ compact = false }) {
             autoComplete="email"
           />
         </Field>
+
+        <Field label="Address" error={errors.address}>
+          <input
+            type="text"
+            value={form.address}
+            onChange={(e) => update('address', e.target.value)}
+            className={inputClass(errors.address)}
+            placeholder="Your Street Address"
+            autoComplete="street-address"
+          />
+        </Field>
+
+        <Field label="City" error={errors.city} required>
+          <input
+            type="text"
+            value={form.city}
+            onChange={(e) => update('city', e.target.value)}
+            className={inputClass(errors.city)}
+            placeholder="Your city"
+            autoComplete="address-level2"
+          />
+        </Field>
+
+        <Field label="Additional Comments" error={errors.comments}>
+          <textarea
+            value={form.comments}
+            onChange={(e) => update('comments', e.target.value)}
+            className={`${inputClass(errors.comments)} min-h-[110px] resize-y`}
+            placeholder="Tell us more about your needs..."
+            rows={4}
+          />
+        </Field>
+
+        <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-lg border border-brand/40 bg-orange-50 px-4 py-3.5">
+          <input
+            type="checkbox"
+            checked={form.smsOffers}
+            onChange={(e) => update('smsOffers', e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-brand)]"
+          />
+          <span className="text-sm leading-relaxed text-navy/80">
+            <span className="font-bold text-promo">Get 40% OFF:</span> Receive appointment
+            reminders &amp; exclusive offers via SMS
+          </span>
+        </label>
 
         <button
           type="submit"
