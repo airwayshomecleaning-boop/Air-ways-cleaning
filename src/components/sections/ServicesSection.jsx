@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Award, Leaf, Shield, Star } from 'lucide-react'
 import { SERVICES } from '../../data/content'
 
@@ -26,28 +27,36 @@ export default function ServicesSection({ id = 'services' }) {
           {SERVICES.map((service) => {
             const Icon = ICONS[service.icon] || Star
             return (
-              <article
+              <Link
                 key={service.id}
+                to={`/services/${service.slug}`}
                 className="group overflow-hidden rounded-2xl bg-white shadow-md shadow-navy/8 ring-1 ring-navy/5 transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <span
-                    className={`absolute right-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white ${service.badgeColor}`}
-                  >
-                    {service.badge}
-                  </span>
-                </div>
-                <div className="p-6">
-                  <Icon className="mb-3 h-6 w-6 text-brand" strokeWidth={1.75} />
-                  <h3 className="text-xl font-bold text-navy">{service.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
-                </div>
-              </article>
+                <article>
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span
+                      className={`absolute right-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white ${service.badgeColor}`}
+                    >
+                      {service.badge}
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <Icon className="mb-3 h-6 w-6 text-brand" strokeWidth={1.75} />
+                    <h3 className="text-xl font-bold text-navy group-hover:text-brand">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
+                    <span className="mt-4 inline-block text-sm font-bold text-brand">
+                      Learn more →
+                    </span>
+                  </div>
+                </article>
+              </Link>
             )
           })}
         </div>
