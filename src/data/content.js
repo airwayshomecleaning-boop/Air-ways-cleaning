@@ -417,9 +417,8 @@ export const SERVICE_DETAILS = {
 export const SERVICE_OPTIONS = [
   'Air Duct Cleaning',
   'Dryer Vent Cleaning',
-  'Chimney Cleaning',
-  'Air Vent Cleaning',
-  'Bundle Package',
+  'Chimney Sweep',
+  'Multiple Services',
 ]
 
 export const REVIEWS = [
