@@ -12,7 +12,7 @@ export const COMPANY = {
 
 export const NAV_LINKS = [
   { label: 'Home', path: '/' },
-  { label: 'Services', path: '/services' },
+  { label: 'Services', path: '/services', hasDropdown: true },
   { label: 'About Us', path: '/about' },
   { label: 'Reviews', path: '/reviews' },
   { label: 'Blog', path: '/blog' },
@@ -22,7 +22,9 @@ export const NAV_LINKS = [
 export const SERVICES = [
   {
     id: 'air-duct',
+    slug: 'air-duct-cleaning',
     title: 'Air Duct Cleaning',
+    shortTitle: 'Air Duct Cleaning',
     badge: 'MOST POPULAR',
     badgeColor: 'bg-teal-500',
     icon: 'leaf',
@@ -33,7 +35,9 @@ export const SERVICES = [
   },
   {
     id: 'dryer-vent',
+    slug: 'dryer-vent-cleaning',
     title: 'Dryer Vent Cleaning',
+    shortTitle: 'Dryer Vent',
     badge: 'FIRE PREVENTION',
     badgeColor: 'bg-red-500',
     icon: 'shield',
@@ -44,7 +48,9 @@ export const SERVICES = [
   },
   {
     id: 'chimney',
-    title: 'Chimney Sweep',
+    slug: 'chimney-cleaning',
+    title: 'Chimney Cleaning',
+    shortTitle: 'Chimney',
     badge: 'CERTIFIED',
     badgeColor: 'bg-violet-600',
     icon: 'star',
