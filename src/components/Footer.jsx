@@ -8,12 +8,12 @@ export default function Footer() {
   return (
     <footer className="bg-navy-deep text-white">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-10 sm:flex-row sm:justify-center sm:gap-5 sm:px-6">
-        <a
-          href={COMPANY.smsHref}
+        <Link
+          to="/contact"
           className="w-full rounded-lg bg-brand px-8 py-3.5 text-center text-base font-bold text-white transition hover:bg-brand-dark sm:w-auto"
         >
           Get Free Quote
-        </a>
+        </Link>
         <a
           href={COMPANY.smsHref}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 text-base font-bold text-brand transition hover:bg-orange-50 sm:w-auto"
