@@ -1,10 +1,15 @@
+const QUOTE_SMS_BODY = 'Hi, I need a quote for your services.'
+
 export const COMPANY = {
   name: 'AirWays Home Cleaning',
-  phone: '(877) 748-9186',
-  phoneHref: 'tel:+18777489186',
+  phone: '(414) 284-9820',
+  phoneDigits: '+14142849820',
+  /** Opens SMS app with a prefilled quote request (not a phone call). */
+  smsHref: `sms:+14142849820?body=${encodeURIComponent(QUOTE_SMS_BODY)}`,
+  phoneHref: `sms:+14142849820?body=${encodeURIComponent(QUOTE_SMS_BODY)}`,
   email: 'info@airwayshomecleaning.com',
   emailHref: 'mailto:info@airwayshomecleaning.com',
-  facebook: 'https://www.facebook.com/',
+  facebook: 'https://www.facebook.com/profile.php?id=100081966180199',
   tagline: 'Professional home air quality services you can trust.',
   hours: 'Mon–Sun: 8:00 AM – 8:00 PM',
   location: 'Serving Your Local Area',
