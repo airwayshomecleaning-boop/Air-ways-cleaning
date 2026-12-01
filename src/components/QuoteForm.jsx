@@ -10,7 +10,6 @@ const initial = {
   address: '',
   city: '',
   comments: '',
-  smsOffers: false,
 }
 
 export default function QuoteForm({ compact = false }) {
