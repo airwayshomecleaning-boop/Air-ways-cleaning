@@ -1,6 +1,6 @@
+import { Link } from 'react-router-dom'
 import ReviewsSection from '../components/sections/ReviewsSection'
 import TrackRecord from '../components/sections/TrackRecord'
-import { COMPANY } from '../data/content'
 
 const EXTRA = [
   {
@@ -68,12 +68,12 @@ export default function ReviewsPage() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <a
-            href={COMPANY.smsHref}
+          <Link
+            to="/contact"
             className="inline-flex rounded-lg bg-brand px-7 py-3.5 text-sm font-bold text-white hover:bg-brand-dark"
           >
             Get Your Free Quote
-          </a>
+          </Link>
         </div>
       </section>
       <TrackRecord />

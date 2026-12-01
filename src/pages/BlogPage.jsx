@@ -1,4 +1,5 @@
-import { BLOG_POSTS, COMPANY } from '../data/content'
+import { Link } from 'react-router-dom'
+import { BLOG_POSTS } from '../data/content'
 
 export default function BlogPage() {
   return (
@@ -31,9 +32,9 @@ export default function BlogPage() {
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{post.excerpt}</p>
               <div className="mt-6 flex items-center justify-between text-sm">
                 <span className="text-muted">{post.date}</span>
-                <a href={COMPANY.smsHref} className="font-semibold text-brand hover:underline">
+                <Link to="/contact" className="font-semibold text-brand hover:underline">
                   Get a Quote →
-                </a>
+                </Link>
               </div>
             </article>
           ))}

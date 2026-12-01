@@ -1,4 +1,4 @@
-import { Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import {
   Award,
   Heart,
@@ -49,12 +49,12 @@ export default function ServiceDetailPage() {
             {service.heroSubtitle}
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <a
-              href={COMPANY.smsHref}
+            <Link
+              to="/contact"
               className="rounded-lg bg-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-dark sm:text-base"
             >
               Schedule Service
-            </a>
+            </Link>
             <a
               href={COMPANY.smsHref}
               className="inline-flex items-center gap-2 rounded-lg border-2 border-white px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10 sm:text-base"
@@ -202,12 +202,12 @@ export default function ServiceDetailPage() {
             <p className="text-xl font-bold text-white">Ready to schedule {service.title}?</p>
             <p className="mt-2 text-white/70">Get a free quote — same-day options available.</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a
-                href={COMPANY.smsHref}
+              <Link
+                to="/contact"
                 className="rounded-lg bg-brand px-7 py-3.5 text-sm font-bold text-white hover:bg-brand-dark"
               >
                 Get Free Quote
-              </a>
+              </Link>
               <a
                 href={COMPANY.smsHref}
                 className="rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold text-white hover:bg-white/10"
