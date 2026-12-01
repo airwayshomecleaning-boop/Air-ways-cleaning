@@ -8,18 +8,18 @@ export default function Footer() {
   return (
     <footer className="bg-navy-deep text-white">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-10 sm:flex-row sm:justify-center sm:gap-5 sm:px-6">
-        <Link
-          to="/contact"
+        <a
+          href={COMPANY.smsHref}
           className="w-full rounded-lg bg-brand px-8 py-3.5 text-center text-base font-bold text-white transition hover:bg-brand-dark sm:w-auto"
         >
           Get Free Quote
-        </Link>
+        </a>
         <a
-          href={COMPANY.phoneHref}
+          href={COMPANY.smsHref}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 text-base font-bold text-brand transition hover:bg-orange-50 sm:w-auto"
         >
           <Phone className="h-5 w-5" />
-          Call {COMPANY.phone}
+          Text {COMPANY.phone}
         </a>
       </div>
 
@@ -81,9 +81,9 @@ export default function Footer() {
           <h3 className="mb-4 text-base font-bold">Contact</h3>
           <ul className="space-y-3 text-sm text-white/70">
             <li>
-              <a href={COMPANY.phoneHref} className="flex items-start gap-2.5 transition hover:text-brand">
+              <a href={COMPANY.smsHref} className="flex items-start gap-2.5 transition hover:text-brand">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                {COMPANY.phone}
+                Text {COMPANY.phone}
               </a>
             </li>
             <li>

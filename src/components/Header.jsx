@@ -150,12 +150,12 @@ export default function Header() {
           >
             <FacebookIcon className="h-4 w-4" />
           </a>
-          <Link
-            to="/contact"
+          <a
+            href={COMPANY.smsHref}
             className="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark"
           >
             Get Quote
-          </Link>
+          </a>
         </div>
 
         <button
@@ -236,12 +236,12 @@ export default function Header() {
               <FacebookIcon className="h-4 w-4" />
               Facebook
             </a>
-            <Link
-              to="/contact"
+            <a
+              href={COMPANY.smsHref}
               className="mt-2 rounded-lg bg-brand px-4 py-3 text-center text-base font-bold text-white"
             >
               Get Quote
-            </Link>
+            </a>
           </nav>
         </div>
       )}
