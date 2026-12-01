@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import { BadgeCheck, Clock, Shield, Tag } from 'lucide-react'
+import { COMPANY } from '../../data/content'
 
 const CARDS = [
   {
@@ -62,12 +62,12 @@ export default function PromiseSection() {
             <p className="mt-3 text-sm leading-relaxed text-white/95">
               Save big on professional air duct, dryer vent, and chimney cleaning services.
             </p>
-            <Link
-              to="/contact"
+            <a
+              href={COMPANY.smsHref}
               className="mt-6 inline-flex rounded-lg bg-[#c45a10] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#a94c0d]"
             >
               Claim Discount →
-            </Link>
+            </a>
           </div>
         </div>
       </div>
