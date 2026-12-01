@@ -7,8 +7,8 @@ export const COMPANY = {
   /** Opens SMS app with a prefilled quote request (not a phone call). */
   smsHref: `sms:+14142849820?body=${encodeURIComponent(QUOTE_SMS_BODY)}`,
   phoneHref: `sms:+14142849820?body=${encodeURIComponent(QUOTE_SMS_BODY)}`,
-  email: 'info@airwayshomecleaning.com',
-  emailHref: 'mailto:info@airwayshomecleaning.com',
+  email: 'airwayshomecleaning@gmail.com',
+  emailHref: 'mailto:airwayshomecleaning@gmail.com',
   facebook: 'https://www.facebook.com/profile.php?id=100081966180199',
   tagline: 'Professional home air quality services you can trust.',
   hours: 'Mon–Sun: 8:00 AM – 8:00 PM',
