@@ -207,19 +207,6 @@ export default function QuoteForm({ compact = false }) {
           />
         </Field>
 
-        <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-lg border border-brand/40 bg-orange-50 px-4 py-3.5">
-          <input
-            type="checkbox"
-            checked={form.smsOffers}
-            onChange={(e) => update('smsOffers', e.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-brand)]"
-          />
-          <span className="text-sm leading-relaxed text-navy/80">
-            <span className="font-bold text-promo">Get 40% OFF:</span> Receive appointment
-            reminders &amp; exclusive offers via SMS
-          </span>
-        </label>
-
         <button
           type="submit"
           className="mt-2 w-full rounded-lg bg-brand py-3.5 text-sm font-bold text-white transition hover:bg-brand-dark"
