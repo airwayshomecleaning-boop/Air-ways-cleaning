@@ -208,7 +208,7 @@ export default function QuoteForm({ compact = false }) {
 
         <button
           type="submit"
-          className="mt-2 w-full rounded-lg bg-brand py-3.5 text-sm font-bold text-white transition hover:bg-brand-dark"
+          className="mt-1 w-full rounded-lg bg-brand py-3.5 text-sm font-bold text-white transition hover:bg-brand-dark"
         >
           Request Free Quote
         </button>
