@@ -28,7 +28,7 @@ export default function ChatWidget() {
         ...prev,
         {
           from: 'bot',
-          text: `Thanks! A specialist will follow up shortly. Or call us now at ${COMPANY.phone}.`,
+          text: `Thanks! A specialist will follow up shortly. Or text us now at ${COMPANY.phone}.`,
         },
       ])
     }, 700)

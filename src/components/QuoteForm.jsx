@@ -74,11 +74,11 @@ export default function QuoteForm({ compact = false }) {
                 <Phone className="h-5 w-5 text-white" />
               </span>
               <div>
-                <p className="font-semibold">Phone</p>
-                <a href={COMPANY.phoneHref} className="text-lg font-bold text-brand hover:underline">
+                <p className="font-semibold">Text Us</p>
+                <a href={COMPANY.smsHref} className="text-lg font-bold text-brand hover:underline">
                   {COMPANY.phone}
                 </a>
-                <p className="mt-0.5 text-sm text-white/60">Available 7 days a week, 8AM–8PM</p>
+                <p className="mt-0.5 text-sm text-white/60">Tap to message — available 7 days, 8AM–8PM</p>
               </div>
             </div>
 
