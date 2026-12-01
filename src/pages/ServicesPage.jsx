@@ -1,6 +1,6 @@
+import { Link } from 'react-router-dom'
 import ServicesSection from '../components/sections/ServicesSection'
 import PromiseSection from '../components/sections/PromiseSection'
-import { COMPANY } from '../data/content'
 
 export default function ServicesPage() {
   return (
@@ -17,12 +17,12 @@ export default function ServicesPage() {
             From duct and air vent cleaning to dryer vents and chimneys — certified technicians,
             hospital-grade equipment, and a 100% satisfaction guarantee.
           </p>
-          <a
-            href={COMPANY.smsHref}
+          <Link
+            to="/contact"
             className="mt-8 inline-flex rounded-lg bg-brand px-7 py-3.5 text-sm font-bold text-white hover:bg-brand-dark"
           >
             Get a Free Quote
-          </a>
+          </Link>
         </div>
       </section>
       <ServicesSection />

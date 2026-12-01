@@ -45,12 +45,12 @@ export default function Hero() {
         </p>
 
         <div className="animate-fade-up delay-4 mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <a
-            href={COMPANY.smsHref}
+          <Link
+            to="/contact"
             className="rounded-lg bg-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-dark sm:text-base"
           >
             Get a Free Quote
-          </a>
+          </Link>
           <Link
             to="/services"
             className="rounded-lg border-2 border-white px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10 sm:text-base"
