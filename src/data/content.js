@@ -38,8 +38,7 @@ export const SERVICES = [
     icon: 'leaf',
     description:
       'Remove 99% of allergens, dust, and mold for hospital-grade indoor air quality. NADCA-certified cleaning process.',
-    image:
-      'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80',
+    image: '/images/card-air-duct.jpg',
   },
   {
     id: 'dryer-vent',
@@ -51,8 +50,7 @@ export const SERVICES = [
     icon: 'shield',
     description:
       'Prevent fire hazards and reduce energy costs with professional lint removal. Protect your family today.',
-    image:
-      'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80',
+    image: '/images/card-dryer-vent.jpg',
   },
   {
     id: 'chimney',
@@ -64,8 +62,7 @@ export const SERVICES = [
     icon: 'star',
     description:
       'Certified creosote removal and safety inspections for fireplace peace of mind. Expert service guaranteed.',
-    image:
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80',
+    image: '/images/card-chimney.jpg',
   },
 ]
 
