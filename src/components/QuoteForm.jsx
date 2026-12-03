@@ -12,14 +12,19 @@ const initial = {
   comments: '',
 }
 
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+
 export default function QuoteForm({ compact = false }) {
   const [form, setForm] = useState(initial)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }))
     setErrors((prev) => ({ ...prev, [field]: undefined }))
+    setSubmitError('')
   }
 
   function validate() {
@@ -36,11 +41,63 @@ export default function QuoteForm({ compact = false }) {
     return Object.keys(next).length === 0
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (!validate()) return
-    setSubmitted(true)
-    setForm(initial)
+
+    if (!WEB3FORMS_KEY) {
+      setSubmitError(
+        'Quote email is not configured yet. Please text or email us directly using the contact info.',
+      )
+      return
+    }
+
+    setSending(true)
+    setSubmitError('')
+
+    const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: `New Quote Request — ${form.service}`,
+      from_name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      service: form.service,
+      address: form.address.trim() || 'Not provided',
+      city: form.city.trim(),
+      comments: form.comments.trim() || 'None',
+      message: [
+        `Service: ${form.service}`,
+        `Name: ${form.name.trim()}`,
+        `Phone: ${form.phone.trim()}`,
+        `Email: ${form.email.trim()}`,
+        `Address: ${form.address.trim() || 'Not provided'}`,
+        `City: ${form.city.trim()}`,
+        `Comments: ${form.comments.trim() || 'None'}`,
+      ].join('\n'),
+    }
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send quote request')
+      }
+      setSubmitted(true)
+      setForm(initial)
+    } catch {
+      setSubmitError(
+        `Could not send your request. Please try again, text ${COMPANY.phone}, or email ${COMPANY.email}.`,
+      )
+    } finally {
+      setSending(false)
+    }
   }
 
   if (submitted) {
@@ -131,6 +188,7 @@ export default function QuoteForm({ compact = false }) {
             value={form.service}
             onChange={(e) => update('service', e.target.value)}
             className={inputClass(errors.service)}
+            disabled={sending}
           >
             <option value="">Select a service...</option>
             {SERVICE_OPTIONS.map((opt) => (
@@ -149,6 +207,7 @@ export default function QuoteForm({ compact = false }) {
             className={inputClass(errors.name)}
             placeholder="Jane Doe"
             autoComplete="name"
+            disabled={sending}
           />
         </Field>
 
@@ -160,6 +219,7 @@ export default function QuoteForm({ compact = false }) {
             className={inputClass(errors.phone)}
             placeholder="(555) 123-4567"
             autoComplete="tel"
+            disabled={sending}
           />
         </Field>
 
@@ -171,6 +231,7 @@ export default function QuoteForm({ compact = false }) {
             className={inputClass(errors.email)}
             placeholder="jane@email.com"
             autoComplete="email"
+            disabled={sending}
           />
         </Field>
 
@@ -182,6 +243,7 @@ export default function QuoteForm({ compact = false }) {
             className={inputClass(errors.address)}
             placeholder="Your Street Address"
             autoComplete="street-address"
+            disabled={sending}
           />
         </Field>
 
@@ -193,6 +255,7 @@ export default function QuoteForm({ compact = false }) {
             className={inputClass(errors.city)}
             placeholder="Your city"
             autoComplete="address-level2"
+            disabled={sending}
           />
         </Field>
 
@@ -203,14 +266,22 @@ export default function QuoteForm({ compact = false }) {
             className={`${inputClass(errors.comments)} min-h-[110px] resize-y`}
             placeholder="Tell us more about your needs..."
             rows={4}
+            disabled={sending}
           />
         </Field>
 
+        {submitError && (
+          <p className="mb-4 rounded-lg bg-promo/10 px-3 py-2 text-sm font-medium text-promo">
+            {submitError}
+          </p>
+        )}
+
         <button
           type="submit"
-          className="mt-1 w-full rounded-lg bg-brand py-3.5 text-sm font-bold text-white transition hover:bg-brand-dark"
+          disabled={sending}
+          className="mt-1 w-full rounded-lg bg-brand py-3.5 text-sm font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70"
         >
-          Request Free Quote
+          {sending ? 'Sending...' : 'Request Free Quote'}
         </button>
         <p className="mt-3 text-center text-xs text-muted">
           By submitting, you agree to be contacted about your service request.
@@ -234,7 +305,7 @@ function Field({ label, error, required, children }) {
 }
 
 function inputClass(error) {
-  return `w-full rounded-lg border bg-white px-4 py-3 text-sm text-navy outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20 ${
+  return `w-full rounded-lg border bg-white px-4 py-3 text-sm text-navy outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60 ${
     error ? 'border-promo' : 'border-navy/15'
   }`
 }
