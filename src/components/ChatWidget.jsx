@@ -16,7 +16,7 @@ export default function ChatWidget() {
 
   return (
     <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
-      <div className="animate-float-in relative mr-1 max-w-[220px] rounded-2xl bg-white px-4 py-3 text-sm font-medium text-navy shadow-xl shadow-navy/20 ring-1 ring-navy/10">
+      <div className="animate-chat-nudge relative mr-1 max-w-[220px] rounded-2xl bg-white px-4 py-3 text-sm font-medium text-navy shadow-xl shadow-navy/20 ring-1 ring-navy/10">
         How can I help you?
         <span
           className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 bg-white ring-1 ring-navy/10"
