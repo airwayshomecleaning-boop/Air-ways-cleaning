@@ -14,15 +14,6 @@ export default function Hero() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/65 to-navy/80" />
 
-      <div
-        className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#f5efe6] opacity-90 sm:h-72 sm:w-72"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white opacity-95 sm:h-80 sm:w-80"
-        aria-hidden
-      />
-
       <div className="relative mx-auto flex min-h-[78vh] max-w-5xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 sm:py-24 lg:min-h-[84vh]">
         <h1 className="animate-fade-up text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl lg:text-[3.25rem]">
           Professional Air Duct Cleaning | #1 Rated | {COMPANY.name}
