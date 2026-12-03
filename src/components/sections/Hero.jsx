@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import { MapPin, Star } from 'lucide-react'
 import { COMPANY } from '../../data/content'
 
-const HERO_IMG =
-  'https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=1800&q=80'
+const HERO_IMG = '/images/hero-home.jpg'
 
 export default function Hero() {
   return (
