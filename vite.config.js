@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     watch: {
-      // WhatsApp Desktop often locks files mid-copy on Windows (EBUSY crashes Vite)
-      ignored: ['**/WhatsApp Image*'],
+      // Avoid EBUSY crashes when copying/replacing image assets on Windows
+      ignored: ['**/public/images/**', '**/WhatsApp Image*'],
     },
   },
 })

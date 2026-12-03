@@ -73,13 +73,10 @@ export const SERVICE_DETAILS = {
     heroTitle: 'Professional Air Duct Cleaning with Sanitization & Mold Treatment',
     heroSubtitle:
       'EPA-registered antimicrobial treatment kills 99.9% of bacteria, viruses, and mold spores. NADCA-certified technicians.',
-    heroImage:
-      'https://images.unsplash.com/photo-1504328345608-1c27f42d8751?auto=format&fit=crop&w=1600&q=80',
-    beforeAfterImage:
-      'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/air-duct-hero.jpg',
+    beforeAfterImage: '/images/air-duct-before-after.jpg',
     beforeAfterHeading: 'See the Difference We Make',
-    aboutImage:
-      'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80',
+    aboutImage: '/images/air-duct-about.jpg',
     aboutHeading: 'What Is Air Duct Cleaning?',
     aboutParagraphs: [
       'Air duct cleaning is a comprehensive process that removes dust, debris, allergens, and contaminants from your home’s HVAC system — including supply and return ducts, vents, registers, and the air handler.',
@@ -190,13 +187,10 @@ export const SERVICE_DETAILS = {
     heroTitle: 'Professional Dryer Vent Cleaning for Fire Prevention & Efficiency',
     heroSubtitle:
       'Remove dangerous lint buildup that causes dryer fires, longer dry times, and wasted energy. Fast, thorough, and fully insured service.',
-    heroImage:
-      'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=80',
-    beforeAfterImage:
-      'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/dryer-vent-hero.jpg',
+    beforeAfterImage: '/images/dryer-vent-before-after.jpg',
     beforeAfterHeading: 'See the Difference We Make',
-    aboutImage:
-      'https://images.unsplash.com/photo-1581578021450-cb5d8f0b8c7f?auto=format&fit=crop&w=900&q=80',
+    aboutImage: '/images/dryer-vent-about.jpg',
     aboutHeading: 'What Is Dryer Vent Cleaning?',
     aboutParagraphs: [
       'Dryer vent cleaning removes lint, debris, and blockages from the flexible duct and exterior exhaust that carries hot air out of your home.',
@@ -307,13 +301,10 @@ export const SERVICE_DETAILS = {
     heroTitle: 'Certified Chimney Sweep & Safety Inspection Services',
     heroSubtitle:
       'Remove dangerous creosote buildup, improve draft, and keep your fireplace safe for the season. Thorough cleaning with before/after documentation.',
-    heroImage:
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80',
-    beforeAfterImage:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/images/chimney-hero.jpg',
+    beforeAfterImage: '/images/chimney-before-after.jpg',
     beforeAfterHeading: 'See the Difference We Make',
-    aboutImage:
-      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80',
+    aboutImage: '/images/chimney-about.jpg',
     aboutHeading: 'What Is Chimney Cleaning?',
     aboutParagraphs: [
       'Chimney cleaning (chimney sweeping) removes soot, creosote, and debris from the firebox, smoke chamber, flue, and cap so smoke can exit safely.',
