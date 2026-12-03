@@ -1,6 +1,19 @@
+import { useMemo } from 'react'
 import { COMPANY } from '../data/content'
 
+function isMobileDevice() {
+  if (typeof navigator === 'undefined') return false
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent,
+  )
+}
+
 export default function ChatWidget() {
+  const href = useMemo(
+    () => (isMobileDevice() ? COMPANY.whatsappAppHref : COMPANY.whatsappHref),
+    [],
+  )
+
   return (
     <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
       <div className="animate-float-in relative mr-1 max-w-[220px] rounded-2xl bg-white px-4 py-3 text-sm font-medium text-navy shadow-xl shadow-navy/20 ring-1 ring-navy/10">
@@ -12,7 +25,7 @@ export default function ChatWidget() {
       </div>
 
       <a
-        href={COMPANY.whatsappHref}
+        href={href}
         target="_blank"
         rel="noreferrer"
         className="relative flex h-14 w-14 items-center justify-center rounded-full bg-chat text-white shadow-lg shadow-chat/40 transition hover:scale-105 hover:brightness-95"
