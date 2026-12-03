@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom'
-import { BadgeCheck, Clock, Shield, Tag } from 'lucide-react'
+import { BadgeCheck, Clock, Shield } from 'lucide-react'
 
 const CARDS = [
   {
@@ -7,21 +6,18 @@ const CARDS = [
     title: '100% Satisfaction Guarantee',
     body: "If you're not completely satisfied with our work, we'll make it right—no questions asked.",
     footer: 'Your happiness is our priority',
-    highlight: false,
   },
   {
     icon: Clock,
     title: 'Same-Day Emergency Service',
     body: 'Urgent air quality issue? We offer same-day and next-day appointments for emergencies.',
     footer: 'Available 7 days a week',
-    highlight: false,
   },
   {
     icon: BadgeCheck,
     title: 'Fully Licensed & Certified',
     body: 'NADCA-certified technicians, EPA-approved products, and full insurance coverage.',
     footer: 'Trusted industry experts',
-    highlight: false,
   },
 ]
 
@@ -40,7 +36,7 @@ export default function PromiseSection() {
           satisfaction guarantee for every customer.
         </p>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CARDS.map((card) => {
             const Icon = card.icon
             return (
@@ -55,20 +51,6 @@ export default function PromiseSection() {
               </div>
             )
           })}
-
-          <div className="rounded-2xl bg-brand px-6 py-8 text-left shadow-lg shadow-brand/30 transition hover:-translate-y-1">
-            <Tag className="mx-auto mb-4 h-9 w-9 text-white sm:mx-0" strokeWidth={1.75} />
-            <h3 className="text-lg font-bold text-white">Limited Time: 40% OFF</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/95">
-              Save big on professional air duct, dryer vent, and chimney cleaning services.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-6 inline-flex rounded-lg bg-[#c45a10] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#a94c0d]"
-            >
-              Claim Discount →
-            </Link>
-          </div>
         </div>
       </div>
     </section>

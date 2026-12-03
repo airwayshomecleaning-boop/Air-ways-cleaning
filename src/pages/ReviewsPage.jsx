@@ -13,7 +13,7 @@ const EXTRA = [
   },
   {
     quote:
-      'Quoted fairly, showed up on time, and the 40% discount made it a no-brainer. Highly recommend AirWays.',
+      'Quoted fairly, showed up on time, and explained everything clearly. Highly recommend AirWays.',
     name: 'Priya S.',
     initials: 'PS',
     color: 'bg-rose-500',

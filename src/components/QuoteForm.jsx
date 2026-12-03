@@ -110,10 +110,10 @@ export default function QuoteForm({ compact = false }) {
           <div className="mt-10 rounded-2xl border-2 border-brand bg-navy-deep/60 p-5">
             <div className="mb-2 flex items-center gap-2 text-brand">
               <Tag className="h-5 w-5" />
-              <span className="font-bold">Limited Time Offer</span>
+              <span className="font-bold">Free Estimates</span>
             </div>
             <p className="text-sm leading-relaxed text-white/90">
-              Book today and save 40% on all services. Bundle deals available!
+              Tell us what you need and we&apos;ll follow up quickly with a clear quote.
             </p>
           </div>
         </div>
