@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Users } from 'lucide-react'
 
-const TEAM_IMG =
-  'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=80'
+const TEAM_IMG = '/images/about-team.jpg'
 
 export default function AboutTeam({ showCta = true }) {
   return (
