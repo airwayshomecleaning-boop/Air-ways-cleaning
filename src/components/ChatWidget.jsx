@@ -1,18 +1,9 @@
-import { useMemo } from 'react'
 import { COMPANY } from '../data/content'
-
-function isMobileDevice() {
-  if (typeof navigator === 'undefined') return false
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-    navigator.userAgent,
-  )
-}
+import { getWhatsAppHref, isInAppBrowser, openWhatsApp } from '../utils/openExternal'
 
 export default function ChatWidget() {
-  const href = useMemo(
-    () => (isMobileDevice() ? COMPANY.whatsappAppHref : COMPANY.whatsappHref),
-    [],
-  )
+  const href = getWhatsAppHref()
+  const inApp = typeof navigator !== 'undefined' && isInAppBrowser()
 
   return (
     <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
@@ -26,8 +17,9 @@ export default function ChatWidget() {
 
       <a
         href={href}
-        target="_blank"
+        target={inApp ? undefined : '_blank'}
         rel="noreferrer"
+        onClick={openWhatsApp}
         className="relative flex h-14 w-14 items-center justify-center rounded-full bg-chat text-white shadow-lg shadow-chat/40 transition hover:scale-105 hover:brightness-95"
         aria-label={`Chat on WhatsApp ${COMPANY.whatsapp}`}
       >
