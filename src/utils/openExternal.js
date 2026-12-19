@@ -28,17 +28,8 @@ export function openWhatsApp(event) {
   window.open(href, '_blank', 'noopener,noreferrer')
 }
 
-/**
- * Open SMS / Messages. Facebook/Messenger/Instagram WebViews block sms: links,
- * so hand off to WhatsApp (wa.me) there instead of an alert.
- */
+/** Open the device Messages / SMS app (never WhatsApp). */
 export function openSms(event) {
   event?.preventDefault?.()
-
-  if (isInAppBrowser()) {
-    openWhatsApp()
-    return
-  }
-
   window.location.href = COMPANY.smsHref
 }
