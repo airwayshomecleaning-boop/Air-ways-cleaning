@@ -13,10 +13,6 @@ function isIOS(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '')
   return /iPad|iPhone|iPod/i.test(ua)
 }
 
-function isAndroid(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
-  return /Android/i.test(ua)
-}
-
 /** Most reliable WhatsApp URL across Safari, Chrome, and FB/Messenger WebViews. */
 export function getWhatsAppHref() {
   return COMPANY.whatsappUniversalHref
@@ -40,29 +36,88 @@ export function openWhatsApp(event) {
 /**
  * Platform-correct sms: URL.
  * iOS wants sms:number&body=… ; Android wants sms:number?body=…
- * Inside Android FB WebView, an intent:// URL is more likely to hand off to Messages.
  */
-export function getSmsHref() {
+export function getSmsHref({ plain = false } = {}) {
   const phone = COMPANY.phoneDigits
+  if (plain) return `sms:${phone}`
+
   const body = encodeURIComponent(QUOTE_SMS_BODY)
-
-  if (isAndroid() && isInAppBrowser()) {
-    return `intent://${phone}?body=${body}#Intent;scheme=sms;action=android.intent.action.SENDTO;end`
-  }
-
-  if (isIOS()) {
-    return `sms:${phone}&body=${body}`
-  }
-
+  if (isIOS()) return `sms:${phone}&body=${body}`
   return `sms:${phone}?body=${body}`
+}
+
+/** Best-effort SMS open — Facebook iOS often blocks sms: entirely. */
+export function tryOpenSms() {
+  const href = getSmsHref()
+
+  try {
+    window.top.location.href = href
+  } catch {
+    window.location.href = href
+  }
+
+  // Secondary attempts some WebViews allow when location is ignored
+  try {
+    const iframe = document.createElement('iframe')
+    iframe.style.display = 'none'
+    iframe.src = getSmsHref({ plain: true })
+    document.body.appendChild(iframe)
+    setTimeout(() => iframe.remove(), 1500)
+  } catch {
+    // ignore
+  }
+
+  try {
+    const a = document.createElement('a')
+    a.href = href
+    a.setAttribute('target', '_top')
+    a.rel = 'noopener noreferrer'
+    a.style.display = 'none'
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+  } catch {
+    // ignore
+  }
+}
+
+export async function copyPhoneNumber() {
+  const value = COMPANY.phone
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value)
+      return true
+    }
+  } catch {
+    // fall through
+  }
+
+  try {
+    const input = document.createElement('input')
+    input.value = value
+    input.setAttribute('readonly', '')
+    input.style.position = 'fixed'
+    input.style.top = '-9999px'
+    document.body.appendChild(input)
+    input.select()
+    input.setSelectionRange(0, value.length)
+    const ok = document.execCommand('copy')
+    input.remove()
+    return ok
+  } catch {
+    return false
+  }
 }
 
 /**
  * Open the device Messages / SMS app (never WhatsApp).
- * In FB WebView: do not preventDefault — same native-link pattern as WhatsApp.
+ * Outside Facebook: navigate to sms:. Inside Facebook: handled by SmsLink UI
+ * because Meta often blocks the sms: scheme completely.
  */
 export function openSms(event) {
   if (isInAppBrowser()) {
+    event?.preventDefault?.()
+    tryOpenSms()
     return
   }
 
