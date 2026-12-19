@@ -70,11 +70,21 @@ export default function ServiceDetailPage() {
           <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
             {service.beforeAfterHeading}
           </h2>
-          <div className="relative mt-8 overflow-hidden rounded-2xl shadow-xl shadow-navy/15 ring-1 ring-navy/5">
+          <div
+            className={`relative mt-8 rounded-2xl shadow-xl shadow-navy/15 ring-1 ring-navy/5 ${
+              service.showBeforeAfterLabels === false
+                ? 'overflow-x-auto overscroll-x-contain'
+                : 'overflow-hidden'
+            }`}
+          >
             <img
               src={service.beforeAfterImage}
               alt={`${service.title} before and after results`}
-              className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
+              className={
+                service.showBeforeAfterLabels === false
+                  ? 'h-auto w-full min-w-[720px] object-contain sm:min-w-0'
+                  : 'aspect-[16/9] w-full object-cover sm:aspect-[21/9]'
+              }
             />
             {service.showBeforeAfterLabels !== false && (
               <>
@@ -94,6 +104,11 @@ export default function ServiceDetailPage() {
               </>
             )}
           </div>
+          {service.showBeforeAfterLabels === false && (
+            <p className="mt-2 text-center text-xs text-muted sm:hidden">
+              Swipe sideways to see the full graphic
+            </p>
+          )}
         </div>
       </section>
 
