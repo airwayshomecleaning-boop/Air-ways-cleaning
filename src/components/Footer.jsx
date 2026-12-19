@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import Logo from './Logo'
 import FacebookIcon from './FacebookIcon'
+import SmsLink from './SmsLink'
 import { COMPANY } from '../data/content'
 
 export default function Footer() {
@@ -14,13 +15,10 @@ export default function Footer() {
         >
           Get Free Quote
         </Link>
-        <a
-          href={COMPANY.smsHref}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 text-base font-bold text-brand transition hover:bg-orange-50 sm:w-auto"
-        >
+        <SmsLink className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-8 py-3.5 text-base font-bold text-brand transition hover:bg-orange-50 sm:w-auto">
           <Phone className="h-5 w-5" />
           Text {COMPANY.phone}
-        </a>
+        </SmsLink>
       </div>
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-12 pt-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
@@ -81,10 +79,10 @@ export default function Footer() {
           <h3 className="mb-4 text-base font-bold">Contact</h3>
           <ul className="space-y-3 text-sm text-white/70">
             <li>
-              <a href={COMPANY.smsHref} className="flex items-start gap-2.5 transition hover:text-brand">
+              <SmsLink className="flex items-start gap-2.5 transition hover:text-brand">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 Text {COMPANY.phone}
-              </a>
+              </SmsLink>
             </li>
             <li>
               <a href={COMPANY.emailHref} className="flex items-start gap-2.5 transition hover:text-brand">

@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import SmsLink from '../components/SmsLink'
 import {
   Award,
   Heart,
@@ -55,13 +56,10 @@ export default function ServiceDetailPage() {
             >
               Schedule Service
             </Link>
-            <a
-              href={COMPANY.smsHref}
-              className="inline-flex items-center gap-2 rounded-lg border-2 border-white px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10 sm:text-base"
-            >
+            <SmsLink className="inline-flex items-center gap-2 rounded-lg border-2 border-white px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10 sm:text-base">
               <Phone className="h-4 w-4" />
               Text {COMPANY.phone}
-            </a>
+            </SmsLink>
           </div>
         </div>
       </section>
@@ -212,12 +210,9 @@ export default function ServiceDetailPage() {
               >
                 Get Free Quote
               </Link>
-              <a
-                href={COMPANY.smsHref}
-                className="rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold text-white hover:bg-white/10"
-              >
+              <SmsLink className="rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold text-white hover:bg-white/10">
                 Text {COMPANY.phone}
-              </a>
+              </SmsLink>
             </div>
           </div>
         </div>

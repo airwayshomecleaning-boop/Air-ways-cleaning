@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CheckCircle2, Clock, Mail, Phone, Tag } from 'lucide-react'
+import SmsLink from './SmsLink'
 import { COMPANY, SERVICE_OPTIONS } from '../data/content'
 
 const initial = {
@@ -132,9 +133,9 @@ export default function QuoteForm({ compact = false }) {
               </span>
               <div>
                 <p className="font-semibold">Text Us</p>
-                <a href={COMPANY.smsHref} className="text-lg font-bold text-brand hover:underline">
+                <SmsLink className="text-lg font-bold text-brand hover:underline">
                   {COMPANY.phone}
-                </a>
+                </SmsLink>
                 <p className="mt-0.5 text-sm text-white/60">Tap to message — available 7 days, 8AM–8PM</p>
               </div>
             </div>
