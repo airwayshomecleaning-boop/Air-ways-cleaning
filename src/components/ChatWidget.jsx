@@ -17,8 +17,8 @@ export default function ChatWidget() {
 
       <a
         href={href}
-        target={inApp ? undefined : '_blank'}
-        rel="noreferrer"
+        target={inApp ? '_top' : '_blank'}
+        rel="noopener noreferrer"
         onClick={openWhatsApp}
         className="relative flex h-14 w-14 items-center justify-center rounded-full bg-chat text-white shadow-lg shadow-chat/40 transition hover:scale-105 hover:brightness-95"
         aria-label={`Chat on WhatsApp ${COMPANY.whatsapp}`}

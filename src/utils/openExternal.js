@@ -1,8 +1,8 @@
 import { COMPANY } from '../data/content'
 
-/** Facebook / Instagram / Messenger in-app browsers block many deep links. */
+/** Facebook / Instagram / Messenger in-app browsers block many deep links + window.open. */
 export function isInAppBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
-  return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\//i.test(ua)
+  return /FBAN|FBAV|FB_IAB|FBIOS|FB4A|FBAV\/|Instagram|Messenger|Line\/|IABMV/i.test(ua)
 }
 
 export function isMobileDevice(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
@@ -15,17 +15,18 @@ export function getWhatsAppHref() {
 }
 
 /**
- * Open WhatsApp. Uses https://wa.me (not whatsapp://) so Messenger/FB in-app browser can hand off.
- * Navigates in the same window inside in-app browsers (target=_blank is often blocked).
+ * Open WhatsApp.
+ * In Facebook/Messenger WebViews: never window.open (blocked) and never preventDefault —
+ * let the real <a> navigate (target=_top) so the OS can hand off to the WhatsApp app.
  */
 export function openWhatsApp(event) {
-  event?.preventDefault?.()
-  const href = getWhatsAppHref()
   if (isInAppBrowser()) {
-    window.location.href = href
+    // Allow the anchor's default navigation.
     return
   }
-  window.open(href, '_blank', 'noopener,noreferrer')
+
+  event?.preventDefault?.()
+  window.open(getWhatsAppHref(), '_blank', 'noopener,noreferrer')
 }
 
 /** Open the device Messages / SMS app (never WhatsApp). */

@@ -13,12 +13,11 @@ export const COMPANY = {
   whatsapp: '+1 (262) 873-7564',
   whatsappDigits: '12628737564',
   /**
-   * Universal https link — works in normal browsers AND Facebook/Messenger in-app browsers.
-   * (whatsapp:// and web.whatsapp.com often fail inside FB/Messenger WebViews.)
+   * api.whatsapp.com hands off to the app more reliably than wa.me inside Facebook WebViews.
    */
-  whatsappUniversalHref: `https://wa.me/12628737564?text=${encodeURIComponent(QUOTE_SMS_BODY)}`,
-  whatsappHref: `https://wa.me/12628737564?text=${encodeURIComponent(QUOTE_SMS_BODY)}`,
-  whatsappAppHref: `https://wa.me/12628737564?text=${encodeURIComponent(QUOTE_SMS_BODY)}`,
+  whatsappUniversalHref: `https://api.whatsapp.com/send?phone=12628737564&text=${encodeURIComponent(QUOTE_SMS_BODY)}`,
+  whatsappHref: `https://api.whatsapp.com/send?phone=12628737564&text=${encodeURIComponent(QUOTE_SMS_BODY)}`,
+  whatsappAppHref: `https://api.whatsapp.com/send?phone=12628737564&text=${encodeURIComponent(QUOTE_SMS_BODY)}`,
   tagline: 'Professional home air quality services you can trust.',
   hours: 'Mon–Sun: 8:00 AM – 8:00 PM',
   location: 'Serving Your Local Area',
