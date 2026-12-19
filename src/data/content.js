@@ -193,6 +193,7 @@ export const SERVICE_DETAILS = {
     heroImage: '/images/dryer-vent-hero.jpg',
     beforeAfterImage: '/images/dryer-vent-before-after.jpg',
     beforeAfterHeading: 'See the Difference We Make',
+    showBeforeAfterLabels: false,
     aboutImage: '/images/dryer-vent-about.jpg',
     aboutHeading: 'What Is Dryer Vent Cleaning?',
     aboutParagraphs: [

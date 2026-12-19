@@ -78,19 +78,23 @@ export default function ServiceDetailPage() {
               alt={`${service.title} before and after results`}
               className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
             />
-            <div className="pointer-events-none absolute inset-0 flex">
-              <div className="flex w-1/2 items-end bg-gradient-to-t from-black/55 to-transparent p-4 sm:p-6">
-                <span className="text-sm font-extrabold uppercase tracking-widest text-white sm:text-base">
-                  Before →
-                </span>
-              </div>
-              <div className="flex w-1/2 items-end justify-end bg-gradient-to-t from-black/35 to-transparent p-4 sm:p-6">
-                <span className="text-sm font-extrabold uppercase tracking-widest text-white sm:text-base">
-                  ← After
-                </span>
-              </div>
-            </div>
-            <div className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white/80" />
+            {service.showBeforeAfterLabels !== false && (
+              <>
+                <div className="pointer-events-none absolute inset-0 flex">
+                  <div className="flex w-1/2 items-end bg-gradient-to-t from-black/55 to-transparent p-4 sm:p-6">
+                    <span className="text-sm font-extrabold uppercase tracking-widest text-white sm:text-base">
+                      Before →
+                    </span>
+                  </div>
+                  <div className="flex w-1/2 items-end justify-end bg-gradient-to-t from-black/35 to-transparent p-4 sm:p-6">
+                    <span className="text-sm font-extrabold uppercase tracking-widest text-white sm:text-base">
+                      ← After
+                    </span>
+                  </div>
+                </div>
+                <div className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-white/80" />
+              </>
+            )}
           </div>
         </div>
       </section>
