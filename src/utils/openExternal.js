@@ -29,26 +29,16 @@ export function openWhatsApp(event) {
 }
 
 /**
- * Open SMS / Messages. In FB WebView, sms: often fails — copy number + try navigate + prompt.
+ * Open SMS / Messages. Facebook/Messenger/Instagram WebViews block sms: links,
+ * so hand off to WhatsApp (wa.me) there instead of an alert.
  */
 export function openSms(event) {
   event?.preventDefault?.()
-  const href = COMPANY.smsHref
 
   if (isInAppBrowser()) {
-    const number = COMPANY.phone
-    try {
-      navigator.clipboard?.writeText(COMPANY.phoneDigits.replace(/^\+/, ''))
-    } catch {
-      // ignore clipboard failures
-    }
-    window.alert(
-      `To text us, open this page in Safari or Chrome, or message ${number} directly.\n\nNumber copied if clipboard is available.`,
-    )
-    // Still attempt sms: — works on some WebViews after alert
-    window.location.href = href
+    openWhatsApp()
     return
   }
 
-  window.location.href = href
+  window.location.href = COMPANY.smsHref
 }
