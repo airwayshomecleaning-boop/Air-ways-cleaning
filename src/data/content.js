@@ -1,10 +1,10 @@
-const QUOTE_SMS_BODY = 'Hi, I need a quote for your services.'
+export const QUOTE_SMS_BODY = 'Hi, I need a quote for your services.'
 
 export const COMPANY = {
   name: 'AirWays Home Cleaning',
   phone: '(414) 284-9820',
   phoneDigits: '+14142849820',
-  /** Opens SMS app with a prefilled quote request (not a phone call). */
+  /** Default SMS link (Android-style ?body=). Prefer getSmsHref() for platform-correct URLs. */
   smsHref: `sms:+14142849820?body=${encodeURIComponent(QUOTE_SMS_BODY)}`,
   phoneHref: `sms:+14142849820?body=${encodeURIComponent(QUOTE_SMS_BODY)}`,
   email: 'airwayshomecleaning@gmail.com',
